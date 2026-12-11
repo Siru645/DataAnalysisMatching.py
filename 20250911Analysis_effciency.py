@@ -7,7 +7,6 @@ from scipy import stats
 data = pd.read_csv(
     r'C:\Users\lsr64\OneDrive - Georgia State University\Georgia State University\My Research\Projects\Matching with incomplete preferences\Data analysis\combined.csv')
 
-
 ########################################################################################################################
 # UTILITY FUNCTIONS
 ########################################################################################################################

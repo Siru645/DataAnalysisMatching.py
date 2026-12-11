@@ -1,6 +1,17 @@
 import copy
 import random
 import pandas as pd
+import sys
+class Tee:
+    def __init__(self, *files):
+        self.files = files
+    def write(self, obj):
+        for f in self.files:
+            f.write(obj)
+            f.flush()
+    def flush(self):
+        for f in self.files:
+            f.flush()
 from collections import Counter, defaultdict
 
 # Define the preference lists for each student (from Test1.xlsx)
@@ -564,4 +575,8 @@ def analyze_strategyproofness():
 
 # Run the analysis
 if __name__ == "__main__":
-    analyze_strategyproofness()
+    output_path = r"c:\Users\lsr64\OneDrive - Georgia State University\Georgia State University\My Research\Projects\Matching with incomplete preferences\Data analysis\Python code\Strategyproof_TTC_Output.txt"
+    with open(output_path, 'w') as f:
+        sys.stdout = Tee(sys.__stdout__, f)
+        analyze_strategyproofness()
+    sys.stdout = sys.__stdout__
